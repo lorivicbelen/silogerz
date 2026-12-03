@@ -1,0 +1,34 @@
+<footer class="footer">
+  <div class="banig-strip" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="footer_top">
+      <div>
+        <p class="footer_big">Kain na<span aria-hidden="true">!</span></p>
+        <p class="footer_tag"><strong>{{ site.name }}</strong> · {{ site.tagline }} Busog guaranteed.</p>
+      </div>
+      <a class="btn btn--yolk" href="{{ site.cta.url }}">{{ site.cta.label }} <span class="btn_arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="footer_cols">
+      <div>
+        <h2 class="footer_h">Bukas</h2>
+        <ul>{% for h in site.hours %}<li><strong>{{ h.days }}</strong><br>{{ h.time }}</li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h2 class="footer_h">Saan</h2>
+        <p>{{ site.address }}</p>
+        <p><a href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a></p>
+      </div>
+      <div>
+        <h2 class="footer_h">Pages</h2>
+        <ul>{% for item in site.nav %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h2 class="footer_h">Follow</h2>
+        <ul>{% for s in site.socials %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}<span class="sr-only"> (opens in a new tab)</span></a></li>{% endfor %}</ul>
+      </div>
+    </div>
+
+    <p class="footer_copy">© {% year %} {{ site.name }}. Luto nang may puso.</p>
+  </div>
+</footer>

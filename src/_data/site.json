@@ -1,0 +1,61 @@
+{
+  "name": "Silogerz",
+  "tagline": "Lahat ng silog, dito.",
+  "description": "Silogerz is an all-day silog house: tapsilog, longsilog, bangsilog and more. Garlic fried rice, a runny sunny side up egg and your favorite ulam.",
+  "lang": "en",
+  "url": "https://example.com",
+  "logo": {
+    "text": "Silogerz",
+    "alt": "Silogerz — back to home"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Menu",
+      "url": "/menu/"
+    },
+    {
+      "label": "Kwento",
+      "url": "/kwento/"
+    },
+    {
+      "label": "Bisita",
+      "url": "/bisita/"
+    }
+  ],
+  "cta": {
+    "label": "Order na",
+    "url": "/bisita/#order"
+  },
+  "email": "hello@example.com",
+  "phone": "+63 900 000 0000",
+  "address": "Street address, Barangay, City, Philippines",
+  "hours": [
+    {
+      "days": "Lunes – Biyernes",
+      "time": "6:00 AM – 12:00 MN"
+    },
+    {
+      "days": "Sabado – Linggo",
+      "time": "Bukas 24 oras"
+    }
+  ],
+  "socials": [
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/"
+    }
+  ],
+  "announcement": "Libreng sabaw sa bawat silog · Open until midnight, 24 hours on weekends"
+}

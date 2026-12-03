@@ -1,0 +1,18 @@
+{# Closing call-to-action. Override per page with front matter: ctaTitle, ctaText, ctaLabel, ctaUrl #}
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap cta_in">
+    <div class="cta_text">
+      <h2 class="cta_ttl" id="cta-title" data-reveal>{{ (ctaTitle or "Gutom ka na?") | safe }}</h2>
+      <p class="cta_lead" data-reveal>{{ ctaText or "Your plate is ready when you are. Dine in, take out, or order ahead." }}</p>
+      <div class="cta_btns" data-reveal>
+        <a class="btn btn--white" href="{{ ctaUrl or site.cta.url }}">{{ ctaLabel or "Order na" }} <span class="btn_arrow" aria-hidden="true">→</span></a>
+        <a class="cta_phone" href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a>
+      </div>
+    </div>
+    <div class="cta_art" aria-hidden="true">
+      {% from "macros/plate.njk" import plate %}
+      <div class="cta_plate">{{ plate(silogs[3], true) }}</div>
+      {% include "partials/steam.njk" %}
+    </div>
+  </div>
+</section>

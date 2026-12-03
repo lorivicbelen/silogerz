@@ -1,0 +1,66 @@
+---
+layout: layouts/base.njk
+pageClass: bisita-page
+title: Bisita
+description: Visit Silogerz or order ahead. Opening hours, location and an order form.
+head:
+  tag: Dine in · Take out · Order ahead
+  title: Daan <mark>ka</mark> naman.
+  lead: Come by for a plate, or send your order ahead and pick it up hot.
+
+# Paste your Formspree (or similar) endpoint here to make the form send
+formAction: "#"
+---
+{% include "partials/pagehead.njk" %}
+
+<section class="sec" id="order" aria-labelledby="order-title">
+  <div class="wrap visit">
+    <form class="form" action="{{ formAction }}" method="POST" data-reveal>
+      <h2 class="form_ttl" id="order-title">Ano'ng <mark>order</mark> mo?</h2>
+      <div class="form_row">
+        <div class="field">
+          <label for="f-name">Pangalan (name)</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-phone">Mobile number</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend>Dine in or take out?</legend>
+        <div class="toggle">
+          <label><input type="radio" name="type" value="Take out" checked><span>Take out</span></label>
+          <label><input type="radio" name="type" value="Dine in"><span>Dine in</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="f-order">Your order</label>
+        <textarea id="f-order" name="order" rows="4" placeholder="Example: 2 Tapsilog, 1 Bangsilog, extra rice, 3 kapeng barako" required></textarea>
+      </div>
+      <div class="field">
+        <label for="f-time">Pick-up or arrival time</label>
+        <input id="f-time" name="time" type="text" placeholder="Example: Today, 7:30 AM">
+      </div>
+      <p class="form_note">We'll text you to confirm your order.</p>
+      <button class="btn btn--ink" type="submit">Ipadala ang order <span class="btn_arrow" aria-hidden="true">→</span></button>
+      <p class="form_status" role="status" aria-live="polite"></p>
+    </form>
+
+    <aside class="info" aria-label="Visit details">
+      <div class="info_card info_card--green" data-reveal style="--i: 1">
+        <h3>Bukas</h3>
+        {% for h in site.hours %}<p><strong>{{ h.days }}</strong><br>{{ h.time }}</p>{% endfor %}
+      </div>
+      <div class="info_card" data-reveal style="--i: 2">
+        <h3>Saan</h3>
+        <p>{{ site.address }}</p>
+      </div>
+      <div class="info_card" data-reveal style="--i: 3">
+        <h3>Tawag o text</h3>
+        <p><a href="tel:{{ site.phone | replace(' ', '') }}">{{ site.phone }}</a></p>
+        <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      </div>
+    </aside>
+  </div>
+</section>

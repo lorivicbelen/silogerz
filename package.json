@@ -1,0 +1,14 @@
+{
+  "name": "silogerz",
+  "version": "1.0.0",
+  "description": "Silogerz — tapsilog and the whole silog family. An Eleventy site.",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

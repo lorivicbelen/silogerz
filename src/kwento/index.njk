@@ -1,0 +1,95 @@
+---
+layout: layouts/base.njk
+pageClass: kwento-page
+title: Kwento
+description: The story of silog, the Filipino all-day breakfast of tapa, sinangag and itlog, and how Silogerz cooks each part.
+head:
+  tag: Ang kwento ng silog
+  title: Simple food, <mark>seryosong</mark> sarap.
+  lead: How a plate of rice, egg and ulam became a Filipino favorite, and how we cook each part.
+
+anatomy:
+  - { title: Tapa, sub: "Cured, not rushed", text: "Thin-sliced beef marinated overnight in toyo, calamansi, crushed bawang, a little sugar and black pepper. Seared on a very hot flat-top so the edges caramelize and the middle stays tender.", icon: "#EC5228" }
+  - { title: Sinangag, sub: "Day-old rice, lots of garlic", text: "Fresh rice turns mushy, so we use rice cooked the day before. Garlic is toasted slowly until golden, then the rice is tossed until every grain is coated.", icon: "#3F7D58" }
+  - { title: Itlog, sub: "Sunny side up, runny yolk", text: "Basted with hot oil until the white sets and the edges go lacy and crisp. The yolk stays runny so it soaks into the rice.", icon: "#EF9651" }
+  - { title: Sawsawan, sub: "The finishing touch", text: "Sukang may bawang for the tapa, atchara for something sour-sweet, and hot sabaw on the side.", icon: "#1D3426" }
+
+glossary:
+  - { word: Tapsihan, meaning: "A small eatery that serves tapsilog and other silogs, often open late or all night." }
+  - { word: Ulam, meaning: "The main dish you eat with rice. In a silog it's the tapa, longganisa, bangus and so on." }
+  - { word: Sinangag, meaning: "Garlic fried rice. The “si” in silog." }
+  - { word: Itlog, meaning: "Egg. The “log” in silog." }
+  - { word: Malasado, meaning: "Soft and runny. The best way to cook the yolk." }
+  - { word: Sawsawan, meaning: "Dipping sauce, like vinegar, toyomansi or a mix you make yourself." }
+  - { word: Busog, meaning: "Full and satisfied. How you should feel after a silog." }
+  - { word: Kain na!, meaning: "“Let's eat!” Filipinos say it to invite anyone nearby to the table." }
+ctaTitle: Tikman <mark>mo na.</mark>
+ctaText: Reading about silog is fine. Eating one is better.
+ctaLabel: See the menu
+ctaUrl: /menu/
+---
+{% from "macros/plate.njk" import plate %}
+{% include "partials/pagehead.njk" %}
+
+<section class="sec" id="story" aria-labelledby="story-title">
+  <div class="wrap story">
+    <div class="story_art" data-reveal>
+      <div class="builder_mat banig banig--yolk" aria-hidden="true"></div>
+      <div class="story_plate" data-spin>{{ plate(silogs[1]) }}</div>
+      {% include "partials/steam.njk" %}
+    </div>
+    <div class="story_text">
+      <p class="tag" data-reveal>Saan nagsimula</p>
+      <h2 class="sec_ttl" id="story-title" data-reveal>Born in the <mark>tapsihan.</mark></h2>
+      <p class="story_p" data-reveal>Filipinos have eaten rice, egg and ulam for breakfast for generations. It was cheap, filling and easy to make from last night's leftovers. Day-old rice became sinangag, and whatever was in the fridge became the ulam.</p>
+      <p class="story_p" data-reveal>Small eateries called tapsihan made the combination famous, and the name stuck. Most stories trace the word “tapsilog” to Manila in the 1980s. Soon every ulam had its own silog, from longsilog to bangsilog, and eventually spamsilog, sisilog and many more.</p>
+      <p class="story_p" data-reveal>Silogerz is our tribute to that plate. We cook the classics the way we remember them and add a few of our own.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--white" id="anatomy" aria-labelledby="anatomy-title">
+  <div class="wrap">
+    <div class="sec_head sec_head--center">
+      <p class="tag" data-reveal>Anatomy of a silog</p>
+      <h2 class="sec_ttl" id="anatomy-title" data-reveal>How we cook <mark>each</mark> part.</h2>
+    </div>
+    <ol class="steps">
+      {% for a in anatomy %}
+      <li class="step" data-reveal style="--i: {{ loop.index0 }}; --step: {{ a.icon }}">
+        <span class="step_num" aria-hidden="true">{{ loop.index }}</span>
+        <h3 class="step_ttl">{{ a.title }}</h3>
+        <p class="step_sub">{{ a.sub }}</p>
+        <p class="step_text">{{ a.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="quote banig banig--yolk" aria-labelledby="quote-title">
+  <div class="wrap">
+    <p class="tag tag--ink" data-reveal>Ang sikreto</p>
+    <h2 class="quote_ttl" id="quote-title" data-reveal>Bawang. Maraming bawang.</h2>
+    <p class="quote_text" data-reveal>Toast the garlic slowly, until it's golden and not burnt. That's where the flavor of a good sinangag comes from.</p>
+  </div>
+</section>
+
+<section class="sec" id="glossary" aria-labelledby="glossary-title">
+  <div class="wrap">
+    <div class="sec_head sec_head--center">
+      <p class="tag" data-reveal>Salitang silog</p>
+      <h2 class="sec_ttl" id="glossary-title" data-reveal>Words to order <mark>like a local.</mark></h2>
+    </div>
+    <dl class="words">
+      {% for g in glossary %}
+      <div class="word" data-reveal style="--i: {{ loop.index0 % 4 }}">
+        <dt>{{ g.word }}</dt>
+        <dd>{{ g.meaning }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
+{% include "partials/cta.njk" %}

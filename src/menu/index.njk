@@ -1,0 +1,76 @@
+---
+layout: layouts/base.njk
+pageClass: menu-page
+title: Menu
+description: The full Silogerz menu, from tapsilog and longsilog to bangsilog, sisilog, extras and drinks.
+head:
+  tag: Libreng sabaw sa lahat
+  title: Ang <mark>menu</mark>
+  lead: Twelve silogs, each with garlic fried rice and a sunny side up egg. Pick your ulam.
+  links:
+    - { label: Silog classics, url: "#classic" }
+    - { label: Mula sa dagat, url: "#seafood" }
+    - { label: House specials, url: "#special" }
+    - { label: Extras & inumin, url: "#extras" }
+ctaTitle: Napili mo <mark>na?</mark>
+ctaText: Tell us what you want and when you'll pick it up. We'll have it hot and ready.
+ctaLabel: Order ahead
+---
+{% from "macros/plate.njk" import plate %}
+{% include "partials/pagehead.njk" %}
+
+{% for c in menu.categories %}
+<section class="sec{% if loop.index is even %} sec--white{% endif %}" id="{{ c.key }}" aria-labelledby="{{ c.key }}-title">
+  <div class="wrap">
+    <div class="sec_head">
+      <p class="tag" data-reveal>{{ c.note }}</p>
+      <h2 class="sec_ttl" id="{{ c.key }}-title" data-reveal>{{ c.title | replace("<em>", "<mark>") | replace("</em>", "</mark>") | safe }}</h2>
+    </div>
+
+    <ul class="dishes">
+      {% for s in silogs | where("category", c.key) %}
+      <li class="dish" id="{{ s.slug }}" data-reveal style="--i: {{ loop.index0 % 3 }}">
+        <div class="dish_media">
+          <span class="card_glow" aria-hidden="true"></span>
+          {{ plate(s) }}
+          <span class="dish_price">{{ s.price | peso }}</span>
+        </div>
+        <div class="dish_body">
+          <h3 class="dish_name">{{ s.name }}</h3>
+          <p class="dish_parts" aria-hidden="true"><span class="part part--ulam">{{ s.parts[0] }}</span><span class="part part--si">{{ s.parts[1] }}</span><span class="part part--log">{{ s.parts[2] }}</span></p>
+          <p class="dish_desc">{{ s.desc }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endfor %}
+
+<section class="sec sec--green banig" id="extras" aria-labelledby="extras-title">
+  <div class="wrap">
+    <div class="sec_head sec_head--center">
+      <p class="tag tag--yolk" data-reveal>Dagdag pa?</p>
+      <h2 class="sec_ttl" id="extras-title" data-reveal>Extras &amp; <mark>inumin</mark></h2>
+    </div>
+
+    <div class="boards">
+      {% for board in [{ title: "Extras", items: menu.extras }, { title: "Inumin", items: menu.drinks }] %}
+      <div class="board" data-reveal style="--i: {{ loop.index0 }}">
+        <h3 class="board_h">{{ board.title }}</h3>
+        <ul>
+          {% for i in board.items %}
+          <li class="board_row">
+            <span class="board_name">{{ i.name }}<small>{{ i.note }}</small></span>
+            <span class="board_dots" aria-hidden="true"></span>
+            <span class="board_price">{{ i.price | peso }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta.njk" %}

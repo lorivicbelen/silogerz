@@ -1,0 +1,13 @@
+{# Page header for inner pages. Uses front matter: head.tag, head.title, head.lead #}
+<section class="pagehead banig" aria-labelledby="page-title">
+  <div class="wrap">
+    <p class="tag tag--yolk" data-reveal>{{ head.tag }}</p>
+    <h1 class="pagehead_ttl" id="page-title" data-reveal>{{ head.title | safe }}</h1>
+    <p class="pagehead_lead" data-reveal>{{ head.lead }}</p>
+    {% if head.links %}
+    <nav class="pagehead_links" aria-label="On this page" data-reveal>
+      {% for l in head.links %}<a class="chip chip--light" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}
+    </nav>
+    {% endif %}
+  </div>
+</section>

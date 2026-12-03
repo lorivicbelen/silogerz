@@ -1,0 +1,27 @@
+{
+  "categories": [
+    { "key": "classic", "title": "Silog <em>classics</em>", "note": "The ones every tapsihan serves." },
+    { "key": "seafood", "title": "Mula sa <em>dagat</em>", "note": "From the sea: fried crisp, best with suka." },
+    { "key": "special", "title": "House <em>specials</em>", "note": "Heavier, saucier, sulit." }
+  ],
+  "extras": [
+    { "name": "Extra sinangag", "note": "Garlic fried rice", "price": 35 },
+    { "name": "Extra itlog", "note": "Sunny side up, runny yolk", "price": 25 },
+    { "name": "Atchara", "note": "Pickled green papaya", "price": 30 },
+    { "name": "Ensaladang kamatis", "note": "Tomato, onion, bagoong", "price": 40 },
+    { "name": "Sabaw", "note": "Hot beef broth, refillable", "price": 0 }
+  ],
+  "drinks": [
+    { "name": "Kapeng barako", "note": "Strong Batangas coffee", "price": 60 },
+    { "name": "Sago't gulaman", "note": "Brown sugar, tapioca pearls, jelly", "price": 55 },
+    { "name": "Calamansi juice", "note": "Hot or iced", "price": 55 },
+    { "name": "Buko juice", "note": "Fresh young coconut", "price": 70 }
+  ],
+  "sawsawan": [
+    { "name": "Sukang may bawang", "text": "Cane vinegar with garlic and sili. A dip for tapa, bangus and danggit." },
+    { "name": "Toyomansi", "text": "Toyo and calamansi. Spoon a little over your sinangag." },
+    { "name": "Atchara", "text": "Sweet-sour pickled papaya that cuts through fried food." },
+    { "name": "Kamatis at sibuyas", "text": "Fresh tomato and onion. Add bagoong if you like it salty." },
+    { "name": "Sabaw", "text": "Hot broth on the side, and you can ask for more." }
+  ]
+}

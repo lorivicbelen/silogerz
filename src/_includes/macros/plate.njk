@@ -1,0 +1,145 @@
+{#
+  plate(s, decorative)
+  Flat top-down illustration of a silog plate: sinangag + itlog + the ulam.
+  `s` is one entry from _data/silogs.json (uses s.shape, s.color, s.accent).
+  Swap for real food photos later; this keeps the site appetizing until then.
+#}
+{% macro plate(s, decorative = false) %}
+<svg class="plate" viewBox="0 0 400 400" {% if decorative %}aria-hidden="true" focusable="false"{% else %}role="img" aria-label="{{ s.name }}: {{ s.protein }}, garlic fried rice and a sunny side up egg"{% endif %}>
+  {# Plate #}
+  <ellipse cx="206" cy="212" rx="188" ry="186" fill="#1D3426" opacity=".08"/>
+  <circle cx="200" cy="200" r="188" fill="#FFFFFF"/>
+  <circle cx="200" cy="200" r="158" fill="none" stroke="#E6E6E6" stroke-width="2"/>
+
+  {# Sinangag (garlic fried rice) #}
+  <g class="plate_rice">
+    <path d="M66 232c-4-56 40-100 94-100 52 0 90 38 90 90 0 54-40 94-92 94-50 0-88-32-92-84z" fill="#F3E2BC"/>
+    <path d="M86 226c-2-42 30-76 72-76 40 0 70 28 70 68" fill="none" stroke="#FBF3DE" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+    <g fill="#D9A441">
+      <circle cx="112" cy="200" r="4"/><circle cx="148" cy="176" r="3.5"/><circle cx="190" cy="196" r="4"/>
+      <circle cx="132" cy="250" r="4.5"/><circle cx="176" cy="264" r="3.5"/><circle cx="210" cy="232" r="4"/>
+      <circle cx="98" cy="268" r="3.5"/><circle cx="160" cy="292" r="4"/><circle cx="222" cy="280" r="3"/>
+    </g>
+    <g fill="#B87A26">
+      <circle cx="126" cy="222" r="2.5"/><circle cx="170" cy="216" r="2.5"/><circle cx="196" cy="252" r="2.5"/>
+      <circle cx="118" cy="286" r="2.5"/><circle cx="150" cy="268" r="2"/>
+    </g>
+    <g fill="#3F7D58">
+      <circle cx="140" cy="206" r="3"/><circle cx="184" cy="232" r="3"/><circle cx="108" cy="240" r="2.5"/>
+      <circle cx="146" cy="306" r="2.5"/><circle cx="204" cy="300" r="2.5"/>
+    </g>
+  </g>
+
+  {# Kamatis (tomato slices) #}
+  <g class="plate_tomato">
+    <circle cx="104" cy="124" r="22" fill="#EC5228"/>
+    <circle cx="104" cy="124" r="15" fill="#F57A55"/>
+    <g fill="#FCE3B0"><circle cx="98" cy="118" r="2.5"/><circle cx="110" cy="120" r="2.5"/><circle cx="104" cy="131" r="2.5"/></g>
+    <circle cx="140" cy="102" r="18" fill="#EC5228"/>
+    <circle cx="140" cy="102" r="12" fill="#F57A55"/>
+  </g>
+
+  {# Itlog (sunny side up, crispy edges) #}
+  <g class="plate_egg">
+    <path d="M206 128c-6-34 22-62 58-60 34 2 64 20 62 54-2 30-22 52-54 54-38 2-60-18-66-48z" fill="#FFFDF6" stroke="#EFD9B4" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="266" cy="122" r="30" fill="#EF9651"/>
+    <circle cx="272" cy="128" r="22" fill="#F2A464" opacity=".6"/>
+    <ellipse cx="256" cy="110" rx="9" ry="6" fill="#FFFFFF" opacity=".6" transform="rotate(-30 256 110)"/>
+  </g>
+
+  {# Ulam #}
+  <g class="plate_ulam">
+  {% if s.shape == "strips" %}
+    <g transform="rotate(-18 285 272)">
+      <path d="M222 236c30-8 80-10 120-2 6 1 6 18 0 20-40 6-90 6-120 0-8-2-8-16 0-18z" fill="{{ s.color }}"/>
+      <path d="M214 266c34-6 88-6 128 2 6 2 6 20-2 21-40 4-92 3-126-3-8-2-8-18 0-20z" fill="{{ s.accent }}"/>
+      <path d="M228 298c30-6 76-6 108 0 6 2 5 18-2 19-32 4-76 4-106-1-7-2-7-16 0-18z" fill="{{ s.color }}"/>
+      <g stroke="#3A140A" stroke-width="3" stroke-linecap="round" opacity=".35">
+        <path d="M244 243l14 6M290 241l14 6M260 275l14 6M310 274l14 6M252 305l12 5M296 304l12 5"/>
+      </g>
+    </g>
+  {% elif s.shape == "links" %}
+    <g transform="rotate(-24 285 270)">
+      <rect x="226" y="226" width="110" height="34" rx="17" fill="{{ s.color }}"/>
+      <rect x="216" y="266" width="118" height="36" rx="18" fill="{{ s.accent }}"/>
+      <rect x="234" y="308" width="100" height="32" rx="16" fill="{{ s.color }}"/>
+      <g fill="#FFFFFF" opacity=".25">
+        <rect x="240" y="233" width="60" height="6" rx="3"/><rect x="232" y="274" width="64" height="6" rx="3"/><rect x="248" y="315" width="56" height="6" rx="3"/>
+      </g>
+      <g fill="#5A1E12"><circle cx="338" cy="243" r="4"/><circle cx="336" cy="284" r="4"/><circle cx="336" cy="324" r="4"/></g>
+    </g>
+  {% elif s.shape == "slices" %}
+    <g transform="rotate(-14 285 272)">
+      <rect x="218" y="228" width="120" height="36" rx="10" fill="{{ s.color }}"/>
+      <rect x="212" y="268" width="126" height="38" rx="10" fill="{{ s.color }}"/>
+      <rect x="226" y="310" width="108" height="34" rx="10" fill="{{ s.color }}"/>
+      <g fill="{{ s.accent }}">
+        <rect x="218" y="250" width="120" height="6" rx="3"/><rect x="212" y="292" width="126" height="6" rx="3"/><rect x="226" y="330" width="108" height="6" rx="3"/>
+      </g>
+      <g fill="#FFFFFF" opacity=".3"><rect x="230" y="234" width="50" height="5" rx="2.5"/><rect x="224" y="274" width="60" height="5" rx="2.5"/></g>
+    </g>
+  {% elif s.shape == "fish" %}
+    <g transform="rotate(-16 280 280)">
+      <path d="M208 280c16-38 64-56 110-42 8 2 14 6 20 10l34-26-8 40 10 40-34-22c-6 4-12 8-20 10-46 14-96-6-112-10z" fill="{{ s.color }}"/>
+      <path d="M222 280c30-4 80-4 118 0" stroke="{{ s.accent }}" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g stroke="{{ s.accent }}" stroke-width="2.5" stroke-linecap="round" opacity=".7" fill="none">
+        <path d="M250 262l8 16M272 256l8 22M294 254l8 24M316 256l6 22M250 298l8-16M272 304l8-22M294 306l8-24M316 304l6-22"/>
+      </g>
+      <circle cx="226" cy="274" r="5" fill="#3A1E0C"/>
+    </g>
+  {% elif s.shape == "dogs" %}
+    <g transform="rotate(-20 285 278)">
+      <rect x="216" y="240" width="130" height="34" rx="17" fill="{{ s.color }}"/>
+      <rect x="222" y="290" width="124" height="34" rx="17" fill="{{ s.color }}"/>
+      <g stroke="{{ s.accent }}" stroke-width="4" stroke-linecap="round">
+        <path d="M244 246l10 22M270 246l10 22M296 246l10 22M322 246l10 22M250 296l10 22M276 296l10 22M302 296l10 22M328 296l8 18"/>
+      </g>
+    </g>
+  {% elif s.shape == "crumble" %}
+    <g>
+      {% for b in [[236,236,16],[266,226,14],[298,232,17],[326,250,13],[226,268,15],[256,260,18],[290,264,16],[320,282,15],[240,300,16],[272,294,15],[304,306,14],[262,326,13],[292,330,12],[332,312,11]] %}
+        <rect x="{{ b[0] - b[2] }}" y="{{ b[1] - b[2] }}" width="{{ b[2] * 2 }}" height="{{ b[2] * 1.7 }}" rx="{{ b[2] * 0.6 }}" fill="{% if loop.index % 3 == 0 %}{{ s.accent }}{% else %}{{ s.color }}{% endif %}" transform="rotate({{ loop.index * 23 }} {{ b[0] }} {{ b[1] }})"/>
+      {% endfor %}
+      <g fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".75">
+        <ellipse cx="282" cy="246" rx="9" ry="6"/><ellipse cx="248" cy="284" rx="8" ry="5"/><ellipse cx="310" cy="292" rx="8" ry="5"/>
+      </g>
+      <g fill="#3F7D58"><circle cx="270" cy="276" r="3"/><circle cx="300" cy="248" r="3"/><circle cx="256" cy="312" r="3"/></g>
+    </g>
+  {% elif s.shape == "spam" %}
+    <g transform="rotate(-10 285 280)">
+      <rect x="216" y="226" width="82" height="56" rx="8" fill="{{ s.accent }}"/>
+      <rect x="220" y="230" width="74" height="48" rx="6" fill="{{ s.color }}"/>
+      <rect x="262" y="262" width="82" height="56" rx="8" fill="{{ s.accent }}"/>
+      <rect x="266" y="266" width="74" height="48" rx="6" fill="{{ s.color }}"/>
+      <rect x="222" y="300" width="82" height="50" rx="8" fill="{{ s.accent }}"/>
+      <rect x="226" y="304" width="74" height="42" rx="6" fill="{{ s.color }}"/>
+      <g fill="#FFFFFF" opacity=".3"><rect x="230" y="238" width="30" height="5" rx="2.5"/><rect x="276" y="274" width="30" height="5" rx="2.5"/></g>
+    </g>
+  {% elif s.shape == "chicken" %}
+    <g>
+      <path d="M222 252c4-26 34-38 62-32 30 6 52 26 50 52-2 30-30 46-62 44-34-2-54-30-50-64z" fill="{{ s.color }}"/>
+      <path d="M262 300c10-18 40-22 58-8 16 12 14 36-4 44-20 10-48 2-56-14-2-8-2-14 2-22z" fill="{{ s.accent }}"/>
+      <g fill="#F5C47A" opacity=".8">
+        <circle cx="246" cy="250" r="4"/><circle cx="270" cy="236" r="3"/><circle cx="300" cy="248" r="4"/><circle cx="256" cy="278" r="3"/>
+        <circle cx="288" cy="272" r="4"/><circle cx="310" cy="276" r="3"/><circle cx="290" cy="316" r="3"/><circle cx="306" cy="306" r="3"/>
+      </g>
+    </g>
+  {% elif s.shape == "fishes" %}
+    {% for f in [[262,240,-20],[292,282,-8],[256,316,-28]] %}
+    <g transform="rotate({{ f[2] }} {{ f[0] }} {{ f[1] }})">
+      <path d="M{{ f[0] - 48 }} {{ f[1] }}c14-18 54-20 78-6l18-14-4 20 4 20-18-14c-24 14-64 12-78-6z" fill="{% if loop.index == 2 %}{{ s.accent }}{% else %}{{ s.color }}{% endif %}"/>
+      <path d="M{{ f[0] - 36 }} {{ f[1] }}h60" stroke="#FFFFFF" stroke-width="2" opacity=".35"/>
+      <circle cx="{{ f[0] - 36 }}" cy="{{ f[1] - 3 }}" r="2.5" fill="#3A1E0C"/>
+    </g>
+    {% endfor %}
+  {% elif s.shape == "chunks" %}
+    {% for c in [[238,236],[284,232],[326,256],[226,282],[272,278],[316,300],[250,322],[294,330]] %}
+    <g transform="rotate({{ (loop.index * 17) - 30 }} {{ c[0] }} {{ c[1] }})">
+      <rect x="{{ c[0] - 20 }}" y="{{ c[1] - 18 }}" width="40" height="36" rx="9" fill="{{ s.color }}"/>
+      <rect x="{{ c[0] - 20 }}" y="{{ c[1] - 18 }}" width="40" height="11" rx="6" fill="{{ s.accent }}"/>
+    </g>
+    {% endfor %}
+  {% endif %}
+  </g>
+</svg>
+{% endmacro %}

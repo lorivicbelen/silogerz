@@ -1,0 +1,21 @@
+<header class="header">
+  <div class="wrap header_in">
+    <a class="logo" href="/" aria-label="{{ site.logo.alt }}">
+      <span class="logo_mark" aria-hidden="true">{% include "partials/logo-mark.njk" %}</span>
+      <span class="logo_name" aria-hidden="true">{{ site.logo.text }}</span>
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul class="nav_list">
+        {% for item in site.nav %}
+        <li><a class="nav_link" href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+      <a class="btn btn--ink btn--sm" href="{{ site.cta.url }}">{{ site.cta.label }} <span class="btn_arrow" aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>

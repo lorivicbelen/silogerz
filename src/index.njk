@@ -1,0 +1,216 @@
+---
+layout: layouts/base.njk
+pageClass: home
+title: Home
+description: Silogerz is an all-day silog house. Pick your ulam; we handle the sinangag and itlog.
+
+formula:
+  - { key: ulam, word: Tapa, role: "Ang ulam (e.g. tapa)", text: "Beef cured in toyo, calamansi and bawang, seared until caramelized.", icon: tapa }
+  - { key: si, word: Sinangag, role: "Ang “si”", text: "Day-old rice fried with lots of golden, toasted garlic.", icon: rice }
+  - { key: log, word: Itlog, role: "Ang “log”", text: "Sunny side up, crispy edges, runny yolk.", icon: egg }
+
+hours:
+  - { time: "6:00", ampm: "AM", name: Almusal, text: "Before school, before work, before anything else." }
+  - { time: "12:00", ampm: "NN", name: Tanghalian, text: "Lunch break, extra rice. Walang judgment." }
+  - { time: "7:00", ampm: "PM", name: Hapunan, text: "After a long day, a hot plate and hot sabaw." }
+  - { time: "2:00", ampm: "AM", name: After inuman, text: "After the barkada night out. Every Pinoy knows this one." }
+---
+{% from "macros/plate.njk" import plate %}
+{% set tapsilog = silogs[0] %}{# builder starts on the first silog #}
+
+{# ============ HERO — the whole silog family takes turns ============ #}
+<section class="hero" data-cycle>
+  <div class="wrap hero_grid">
+    <div class="hero_text">
+      <p class="tag tag--green" data-reveal>Silogerz · All-day silog house</p>
+      <h1 class="hero_ttl" data-reveal>
+        <span class="sr-only">Ulam, sinangag, itlog. Every silog at Silogerz.</span>
+        <span aria-hidden="true">
+          <span class="hero_line"><i class="dot-ulam"></i><span class="hero_swap" data-cycle-word>{{ silogs[0].ulam }}.</span></span>
+          <span class="hero_line"><i class="dot-si"></i>Sinangag.</span>
+          <span class="hero_line"><i class="dot-log"></i>Itlog.</span>
+        </span>
+      </h1>
+      <p class="hero_lead" data-reveal>Pili ka ng ulam, kami na ang bahala sa sinangag at itlog. Tapsilog, longsilog, bangsilog and nine more, served hot <strong>kahit anong oras</strong>.</p>
+      <div class="hero_btns" data-reveal>
+        <a class="btn btn--ink" href="/menu/">Tingnan ang menu <span class="btn_arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#builder">Build your silog</a>
+      </div>
+      <ul class="hero_facts" data-reveal>
+        <li><strong>{{ silogs | length }}</strong> silogs</li>
+        <li><strong>₱129</strong> pataas</li>
+        <li><strong>Libre</strong> ang sabaw</li>
+      </ul>
+    </div>
+
+    <div class="hero_art" data-reveal>
+      <div class="hero_mat banig" aria-hidden="true"></div>
+      <div class="hero_glow" aria-hidden="true"></div>
+      <div class="hero_plates" aria-hidden="true">
+        {% for s in silogs %}
+        <div class="builder_plate{% if loop.first %} is-active{% endif %}" data-plate="{{ s.slug }}">{{ plate(s, true) }}</div>
+        {% endfor %}
+      </div>
+      {% include "partials/steam.njk" %}
+      <p class="sticker sticker--price" aria-hidden="true"><small>Silog of the moment</small><span data-cycle-name>{{ silogs[0].name }}</span><b data-cycle-price>{{ silogs[0].price | peso }}</b></p>
+      <p class="sticker sticker--round" aria-hidden="true">Unli<br>sabaw!</p>
+      <p class="sticker sticker--note" aria-hidden="true">Malasado ang itlog ✓</p>
+    </div>
+  </div>
+</section>
+
+
+{# ============ ANO ANG SILOG ============ #}
+<section class="sec sec--white" id="silog" aria-labelledby="silog-title">
+  <div class="wrap">
+    <div class="sec_head sec_head--center">
+      <p class="tag" data-reveal>Ano ang silog?</p>
+      <h2 class="sec_ttl" id="silog-title" data-reveal>One plate, <mark>three</mark> parts.</h2>
+      <p class="sec_lead" data-reveal>“Silog” is <b>si</b>nangag + it<b>log</b>. Put the ulam in front and that's the dish's name. Change the ulam, and you have a new silog.</p>
+    </div>
+
+    <ol class="eq">
+      {% for f in formula %}
+      <li class="eq_card eq_card--{{ f.key }}" data-reveal style="--i: {{ loop.index0 }}">
+        <span class="eq_icon" aria-hidden="true">
+          {% if f.icon == "tapa" %}
+            <svg viewBox="0 0 80 80"><g transform="rotate(-18 40 40)"><rect x="10" y="22" width="60" height="12" rx="6" fill="#7A2E1A"/><rect x="6" y="38" width="66" height="13" rx="6.5" fill="#A8452A"/><rect x="14" y="55" width="54" height="11" rx="5.5" fill="#7A2E1A"/></g></svg>
+          {% elif f.icon == "rice" %}
+            <svg viewBox="0 0 80 80"><path d="M8 52c0-20 14-34 32-34s32 14 32 34z" fill="#F3E2BC"/><rect x="6" y="50" width="68" height="8" rx="4" fill="#FFFFFF" stroke="#E6E6E6"/><g fill="#D9A441"><circle cx="26" cy="38" r="2.5"/><circle cx="42" cy="30" r="2.5"/><circle cx="54" cy="42" r="2.5"/></g><g fill="#3F7D58"><circle cx="34" cy="44" r="2"/><circle cx="50" cy="34" r="2"/></g></svg>
+          {% else %}
+            <svg viewBox="0 0 80 80"><path d="M10 42C8 24 22 10 40 10c18 0 32 12 30 30-2 18-14 30-32 30C22 70 12 58 10 42z" fill="#FFFFFF" stroke="#EFD9B4" stroke-width="3"/><circle cx="41" cy="40" r="15" fill="#EF9651"/><ellipse cx="36" cy="34" rx="4.5" ry="3" fill="#FFFFFF" opacity=".6"/></svg>
+          {% endif %}
+        </span>
+        <span class="eq_role">{{ f.role }}</span>
+        <h3 class="eq_word">{{ f.word }}</h3>
+        <p class="eq_text">{{ f.text }}</p>
+      </li>
+      {% endfor %}
+      <li class="eq_card eq_card--result" data-reveal style="--i: 3">
+        <span class="eq_role">Halimbawa (example)</span>
+        <p class="eq_name"><span class="sr-only">Tapsilog</span><span aria-hidden="true"><span class="part part--ulam">Tap</span><span class="part part--si">si</span><span class="part part--log">log</span></span></p>
+        <p class="eq_text">Swap the tapa for bangus and you get Bangsilog. Ganun lang.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+{# ============ SILOG FAMILY ============ #}
+<section class="sec" id="family" aria-labelledby="family-title">
+  <div class="wrap">
+    <div class="sec_head sec_head--split">
+      <div>
+        <p class="tag" data-reveal>Ang silog family</p>
+        <h2 class="sec_ttl" id="family-title" data-reveal>Palitan ang ulam, <mark>may bago</mark> kang silog.</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filter silogs" data-reveal>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Lahat</button>
+        {% for c in menu.categories %}<button class="chip" type="button" data-filter="{{ c.key }}" aria-pressed="false">{{ c.title | striptags }}</button>{% endfor %}
+      </div>
+    </div>
+
+    <ul class="cards" data-cards>
+      {% for s in silogs %}
+      <li class="card" data-cat="{{ s.category }}" data-reveal style="--i: {{ loop.index0 % 3 }}">
+        <a class="card_link" href="/menu/#{{ s.slug }}">
+          <div class="card_media">
+            <span class="card_glow" aria-hidden="true"></span>
+            {{ plate(s, true) }}
+          </div>
+          <div class="card_body">
+            <h3 class="card_name">{{ s.name }}</h3>
+            <p class="card_meta">{{ s.protein }} + sinangag + itlog</p>
+          </div>
+          <span class="card_price">{{ s.price | peso }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <p class="center" data-reveal><a class="btn btn--ghost" href="/menu/">Buong menu, extras at inumin <span class="btn_arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+
+{# ============ ANY HOUR ============ #}
+<section class="sec sec--green banig" id="any-hour" aria-labelledby="hour-title">
+  <div class="wrap">
+    <div class="sec_head sec_head--center">
+      <p class="tag tag--yolk" data-reveal>Silog o'clock</p>
+      <h2 class="sec_ttl" id="hour-title" data-reveal>Kahit <mark>anong oras</mark>, may silog.</h2>
+      <p class="sec_lead" data-reveal>It started as breakfast, but silog is good at any hour of the day.</p>
+    </div>
+
+    <ol class="clock">
+      {% for h in hours %}
+      <li class="clock_item" data-reveal style="--i: {{ loop.index0 }}">
+        <p class="clock_time">{{ h.time }}<small>{{ h.ampm }}</small></p>
+        <h3 class="clock_name">{{ h.name }}</h3>
+        <p class="clock_text">{{ h.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+
+{# ============ BUILDER ============ #}
+<section class="sec" id="builder" aria-labelledby="builder-title">
+  <div class="wrap builder">
+    <div class="builder_stage">
+      <div class="builder_mat banig banig--yolk" aria-hidden="true"></div>
+      {% for s in silogs %}
+      <div class="builder_plate{% if loop.first %} is-active{% endif %}" data-plate="{{ s.slug }}">{{ plate(s, true) }}</div>
+      {% endfor %}
+      {% include "partials/steam.njk" %}
+    </div>
+
+    <div class="builder_panel">
+      <p class="tag" data-reveal>Gawa ng silog</p>
+      <h2 class="sec_ttl" id="builder-title" data-reveal>Build your <mark>own</mark> silog.</h2>
+      <p class="sec_lead" data-reveal>Choose an ulam and see what your silog is called.</p>
+
+      <div class="chips" role="group" aria-label="Pumili ng ulam (choose an ulam)" data-reveal>
+        {% for s in silogs %}
+        <button class="chip" type="button" data-pick="{{ s.slug }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ s.protein }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="builder_result" aria-live="polite">
+        <p class="builder_name">
+          <span class="part part--ulam" data-b="ulam">{{ tapsilog.parts[0] }}</span><span class="part part--si" data-b="si">{{ tapsilog.parts[1] }}</span><span class="part part--log" data-b="log">{{ tapsilog.parts[2] }}</span>
+        </p>
+        <p class="builder_eq"><span data-b="protein">{{ tapsilog.protein }}</span> + Sinangag + Itlog · <b data-b="price">{{ tapsilog.price | peso }}</b></p>
+        <p class="builder_desc" data-b="desc">{{ tapsilog.desc }}</p>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="silog-data">{{ silogs | dump | safe }}</script>
+</section>
+
+
+{# ============ SAWSAWAN ============ #}
+<section class="sec sec--white" id="sawsawan" aria-labelledby="sawsawan-title">
+  <div class="wrap">
+    <div class="sec_head sec_head--center">
+      <p class="tag" data-reveal>Sawsawan &amp; sides</p>
+      <h2 class="sec_ttl" id="sawsawan-title" data-reveal>Huwag kalimutan ang <mark>sawsawan.</mark></h2>
+      <p class="sec_lead" data-reveal>Something to dip in, something sour, and something hot to sip.</p>
+    </div>
+
+    <ul class="bowls">
+      {% set bowlColors = ["#F4EBD6", "#7A4A25", "#EF9651", "#EC5228", "#E0B35A"] %}
+      {% for item in menu.sawsawan %}
+      <li class="bowl" data-reveal style="--i: {{ loop.index0 }}; --sauce: {{ bowlColors[loop.index0] }}">
+        <span class="bowl_dish" aria-hidden="true"><span class="bowl_sauce"></span></span>
+        <h3 class="bowl_name">{{ item.name }}</h3>
+        <p class="bowl_text">{{ item.text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+
+{% include "partials/cta.njk" %}
