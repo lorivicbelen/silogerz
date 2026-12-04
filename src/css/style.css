@@ -4,7 +4,7 @@
 :root {
   /* Brand palette */
   --c-green: #3F7D58;
-  --c-light: #EFEFEF;
+  --c-light: #FDEBDC;  /* pale orange (was #EFEFEF gray) */
   --c-yolk:  #EF9651;
   --c-chili: #EC5228;
 
@@ -216,7 +216,7 @@ mark {
   transition: background-color 0.5s var(--ease-soft), box-shadow 0.5s var(--ease-soft);
 }
 .header.is-scrolled {
-  background: rgb(239 239 239 / 0.82);
+  background: rgb(253 235 220 / 0.82);
   backdrop-filter: blur(16px) saturate(150%);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
   box-shadow: 0 1px 0 var(--c-line);

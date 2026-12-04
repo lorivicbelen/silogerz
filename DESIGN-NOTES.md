@@ -11,7 +11,7 @@ Reference for future work and new ideas. The brand is **Silogerz**: an all-day s
 | Token | Hex | Used for |
 |---|---|---|
 | `--c-green` | `#3F7D58` | Banig sections, topbar, logo, "si" tile |
-| `--c-light` | `#EFEFEF` | Page background |
+| `--c-light` | `#FDEBDC` | Page background: pale orange (replaced the gray `#EFEFEF`) |
 | `--c-yolk` | `#EF9651` | Highlighter, price pills, food backdrops, "log" tile |
 | `--c-chili` | `#EC5228` | CTA band, stickers, hero ulam word, "ulam" tile |
 | `--c-ink` *(derived)* | `#1D3426` | Body text, dark buttons, footer |
